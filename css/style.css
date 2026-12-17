@@ -1,0 +1,617 @@
+/* =========================================================
+  Clinique Horizon - feuille de style
+  Ordre : variables, bases, en-tête, sections, cartes,
+  formulaire, pied de page, responsive.
+   ========================================================= */
+
+/* ---------- 1. Variables : couleurs et mesures définies une fois ---------- */
+:root {
+  --marine: #1f3a5f;              /* bleu marine : titres, pied de page */
+  --turquoise: #1f8a9e;           /* turquoise : couleur principale (boutons, liens) */
+  --turquoise-fonce: #186f80;     /* turquoise plus foncé : survol des boutons */
+  --turquoise-pale: #e8f4f6;      /* turquoise très clair : fonds de section */
+  --orange: #e07b39;              /* orange : petits accents */
+  --texte: #23303d;               /* couleur du texte courant */
+  --texte-doux: #5b6b7a;          /* texte secondaire (gris bleuté) */
+  --fond: #ffffff;                /* fond de la page */
+  --trait: #dde5eb;               /* couleur des bordures */
+  --rouge: #c0392b;               /* messages d'erreur */
+  --rayon: 12px;                  /* arrondi des cartes */
+  --ombre: 0 6px 24px rgba(31, 58, 95, 0.08);  /* ombre douce sous les cartes */
+}
+
+/* ---------- 2. Bases ---------- */
+* {
+  box-sizing: border-box;         /* la largeur inclut le padding et la bordure */
+}
+body {
+  margin: 0;                      /* supprime la marge par défaut du navigateur */
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;  /* polices installées sur Windows, Android et Mac */
+  font-size: 16px;                /* taille de base du texte */
+  line-height: 1.6;               /* interligne confortable */
+  color: var(--texte);            /* couleur du texte */
+  background: var(--fond);        /* fond blanc */
+}
+h1, h2, h3 {
+  color: var(--marine);           /* titres en bleu marine */
+  line-height: 1.25;              /* titres plus serrés que le texte */
+  margin: 0 0 12px;               /* marge seulement en dessous */
+}
+a {
+  color: var(--turquoise);        /* liens turquoise */
+}
+.conteneur {
+  width: 100%;                    /* prend toute la largeur... */
+  max-width: 1120px;              /* ...sans dépasser 1120px */
+  margin: 0 auto;                 /* centré horizontalement */
+  padding: 0 20px;                /* espace sur les côtés (utile sur téléphone) */
+}
+.conteneur-etroit {
+  max-width: 760px;               /* version plus étroite (tableau des tarifs) */
+}
+.surtitre {
+  margin: 0 0 6px;                /* petit espace sous le surtitre */
+  color: var(--turquoise);        /* turquoise */
+  font-size: 0.85rem;             /* petit texte */
+  font-weight: 700;               /* gras */
+  letter-spacing: 0.08em;         /* lettres espacées */
+  text-transform: uppercase;      /* en majuscules */
+}
+
+/* ---------- 3. Boutons ---------- */
+.bouton {
+  display: inline-block;          /* un lien qui accepte padding et largeur */
+  padding: 12px 22px;             /* espace intérieur */
+  border-radius: 8px;             /* coins arrondis */
+  border: 2px solid transparent;  /* bordure invisible (même taille pour tous les boutons) */
+  font-weight: 600;               /* texte semi-gras */
+  text-decoration: none;          /* pas de soulignement */
+  text-align: center;             /* texte centré */
+  cursor: pointer;                /* curseur en forme de main */
+  font-size: 1rem;                /* même taille que le texte */
+  transition: background 0.2s;    /* le changement de couleur au survol est progressif */
+}
+.bouton-plein {
+  background: var(--turquoise);   /* fond turquoise */
+  color: #ffffff;                 /* texte blanc */
+}
+.bouton-plein:hover {
+  background: var(--turquoise-fonce);  /* plus foncé au survol */
+}
+.bouton-contour {
+  border-color: var(--turquoise); /* bordure turquoise */
+  color: var(--turquoise);        /* texte turquoise */
+  background: transparent;        /* pas de fond */
+}
+.bouton-blanc {
+  background: #ffffff;            /* fond blanc */
+  color: var(--marine);           /* texte bleu marine */
+}
+.bouton-large {
+  display: block;                 /* occupe toute la largeur disponible */
+  width: 100%;                    /* 100 % de la largeur */
+}
+
+/* ---------- 4. Bandeau du haut et en-tête ---------- */
+.topbar {
+  background: var(--marine);      /* fond bleu marine */
+  color: #dbe6ef;                 /* texte gris clair */
+  font-size: 0.85rem;             /* petit texte */
+}
+.topbar a {
+  color: #ffffff;                 /* lien blanc */
+  font-weight: 600;               /* semi-gras */
+}
+.topbar-interieur {
+  display: flex;                  /* éléments en ligne */
+  justify-content: space-between; /* un à gauche, un à droite */
+  flex-wrap: wrap;                /* passent à la ligne si l'écran est étroit */
+  gap: 8px;                       /* espace entre eux */
+  padding-top: 8px;               /* espace en haut */
+  padding-bottom: 8px;            /* espace en bas */
+}
+.topbar p {
+  margin: 0;                      /* pas de marge autour des paragraphes */
+}
+.badge {
+  display: inline-block;          /* petite étiquette */
+  margin-left: 6px;               /* espace avant le badge */
+  padding: 1px 10px;              /* espace intérieur */
+  border-radius: 20px;            /* forme de pilule */
+  font-weight: 700;               /* gras */
+  background: #5b6b7a;            /* gris tant que JavaScript n'a pas répondu */
+  color: #ffffff;                 /* texte blanc */
+}
+.badge.ouvert {
+  background: var(--turquoise);   /* turquoise quand la clinique est ouverte */
+}
+.badge.ferme {
+  background: var(--orange);      /* orange quand elle est fermée */
+}
+.entete {
+  position: sticky;               /* reste collé en haut quand on fait défiler */
+  top: 0;                         /* collé au bord haut */
+  z-index: 10;                    /* passe au-dessus du contenu */
+  background: #ffffff;            /* fond blanc */
+  border-bottom: 1px solid var(--trait);  /* trait fin dessous */
+}
+.entete-interieur {
+  display: flex;                  /* logo, bouton et menu en ligne */
+  align-items: center;            /* centrés verticalement */
+  justify-content: space-between; /* logo à gauche, menu à droite */
+  min-height: 72px;               /* hauteur de l'en-tête */
+}
+.logo {
+  display: flex;                  /* symbole et nom côte à côte */
+  align-items: center;            /* centrés verticalement */
+  gap: 10px;                      /* espace entre eux */
+  color: var(--marine);           /* bleu marine */
+  font-size: 1.25rem;             /* un peu plus grand */
+  text-decoration: none;          /* pas de soulignement */
+  margin: 0;                      /* pas de marge (quand le logo est un paragraphe) */
+}
+.logo-marque {
+  display: grid;                  /* permet de centrer la croix */
+  place-items: center;            /* croix au centre du carré */
+  width: 38px;                    /* largeur du carré */
+  height: 38px;                   /* hauteur du carré */
+  border-radius: 10px;            /* carré arrondi */
+  background: var(--turquoise);   /* fond turquoise */
+  color: #ffffff;                 /* croix blanche */
+  font-size: 1.6rem;              /* grande croix */
+  font-weight: 700;     
+  line-height: 1;
+  padding: 0; 
+  padding-bottom: 9px;         /* épaisse */
+}
+.logo-marque i {
+  display: block;                 /* l'icône devient un bloc : elle n'est plus posée sur la ligne de texte */
+  line-height: 1;                 /* même chose pour l'icône elle-même */
+}
+
+.menu {
+  display: flex;                  /* liens en ligne */
+  align-items: center;            /* centrés verticalement */
+  gap: 26px;                      /* espace entre les liens */
+}
+.menu a {
+  color: var(--texte);            /* liens couleur texte */
+  text-decoration: none;          /* pas de soulignement */
+  font-weight: 500;               /* légèrement gras */
+}
+.menu a:hover {
+  color: var(--turquoise);        /* turquoise au survol */
+}
+.menu a.bouton-plein {
+  color: #ffffff;                 /* le bouton du menu garde son texte blanc */
+}
+.bouton-menu {
+  display: none;                  /* caché sur ordinateur (affiché en responsive) */
+  border: 1px solid var(--trait); /* bordure fine */
+  background: #ffffff;            /* fond blanc */
+  border-radius: 8px;             /* coins arrondis */
+  font-size: 1.4rem;              /* grande icône ☰ */
+  padding: 4px 12px;              /* espace intérieur */
+  cursor: pointer;                /* main au survol */
+}
+
+/* ---------- 5. Hero (bannière principale) ---------- */
+.hero {
+  padding: 72px 0;                /* grand espace en haut et en bas */
+  background: linear-gradient(135deg, #eef6f8 0%, #ffffff 60%);  /* dégradé très léger */
+}
+.hero-grille {
+  display: grid;                  /* grille CSS */
+  grid-template-columns: 1.4fr 1fr;  /* deux colonnes : la première plus large */
+  gap: 48px;                      /* espace entre les colonnes */
+  align-items: center;            /* centrées verticalement */
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);  /* taille qui s'adapte à l'écran : entre 2rem et 3rem */
+}
+.hero-texte {
+  color: var(--texte-doux);       /* texte gris bleuté */
+  font-size: 1.1rem;              /* un peu plus grand */
+  max-width: 560px;               /* lignes pas trop longues */
+}
+.hero-boutons {
+  display: flex;                  /* boutons côte à côte */
+  flex-wrap: wrap;                /* à la ligne si besoin */
+  gap: 12px;                      /* espace entre les boutons */
+  margin-top: 24px;               /* espace au-dessus */
+}
+
+/* ---------- 6. Cartes d'information ---------- */
+.carte-info {
+  background: #ffffff;            /* fond blanc */
+  border: 1px solid var(--trait); /* bordure fine */
+  border-radius: var(--rayon);    /* coins arrondis */
+  box-shadow: var(--ombre);       /* ombre douce */
+  padding: 28px;                  /* espace intérieur */
+}
+.carte-info h2 {
+  font-size: 1.2rem;              /* titre plus petit qu'un h2 normal */
+}
+.liste-info {
+  list-style: none;               /* pas de puces */
+  margin: 0 0 20px;               /* espace sous la liste */
+  padding: 0;                     /* pas de retrait */
+}
+.liste-info li {
+  display: flex;                  /* libellé et valeur... */
+  flex-direction: column;         /* ...l'un sous l'autre */
+  padding: 12px 0;                /* espace en haut et en bas */
+  border-bottom: 1px solid var(--trait);  /* séparateur */
+}
+.liste-info span {
+  color: var(--texte-doux);       /* valeur en gris bleuté */
+}
+
+/* ---------- 7. Chiffres clés ---------- */
+.chiffres {
+  background: var(--marine);      /* bande bleu marine */
+  color: #ffffff;                 /* texte blanc */
+  padding: 32px 0;                /* espace vertical */
+}
+.chiffres-grille {
+  display: grid;                  /* grille */
+  grid-template-columns: repeat(4, 1fr);  /* 4 colonnes égales */
+  gap: 20px;                      /* espace entre elles */
+  text-align: center;             /* texte centré */
+}
+.chiffres strong {
+  display: block;                 /* le chiffre sur sa propre ligne */
+  font-size: 1.8rem;              /* grand */
+}
+.chiffres span {
+  color: #b9cddd;                 /* légende gris clair */
+}
+
+/* ---------- 8. Sections ---------- */
+.section {
+  padding: 72px 0;                /* espace vertical de chaque section */
+}
+.section-claire {
+  background: var(--turquoise-pale);  /* fond turquoise très clair */
+}
+.section-sombre {
+  background: var(--marine);      /* fond bleu marine */
+  color: #ffffff;                 /* texte blanc */
+}
+.section-sombre h2 {
+  color: #ffffff;                 /* titre blanc sur fond sombre */
+}
+.titre-section {
+  font-size: 2rem;                /* grand titre */
+  margin-bottom: 32px;            /* espace sous le titre */
+}
+
+/* ---------- 9. Grille des services ---------- */
+.grille-services {
+  display: grid;                  /* grille */
+  grid-template-columns: repeat(3, 1fr);  /* 3 colonnes */
+  gap: 24px;                      /* espace entre les cartes */
+}
+.carte-service {
+  padding: 28px;                  /* espace intérieur */
+  border: 1px solid var(--trait); /* bordure */
+  border-radius: var(--rayon);    /* coins arrondis */
+  transition: box-shadow 0.2s, transform 0.2s;  /* animation douce au survol */
+}
+.carte-service:hover {
+  box-shadow: var(--ombre);       /* ombre au survol */
+  transform: translateY(-4px);    /* la carte monte légèrement */
+}
+.carte-service p {
+  color: var(--texte-doux);       /* description en gris bleuté */
+  margin: 0;                      /* pas de marge */
+}
+.icone {
+  width: 44px;                    /* taille de l'icône */
+  height: 44px;
+  padding: 10px;                  /* espace autour du dessin */
+  margin-bottom: 16px;            /* espace sous l'icône */
+  border-radius: 10px;            /* carré arrondi */
+  background: var(--turquoise-pale);  /* fond turquoise clair */
+  stroke: var(--turquoise);       /* couleur du trait du dessin SVG */
+  fill: none;                     /* pas de remplissage : icône en traits */
+  stroke-width: 2;                /* épaisseur du trait */
+  stroke-linecap: round;          /* bouts de traits arrondis */
+  stroke-linejoin: round;         /* angles arrondis */
+}
+.logo-image {
+  width: 44px;                    /* largeur de l'image */
+  height: 44px;                   /* hauteur de l'image : même valeur pour un carré */
+  object-fit: contain;            /* l'image entre entière dans le carré, sans être déformée */
+  display: block;                 /* supprime le petit espace sous l'image */
+}
+/* ---------- 10. Médecins et filtres ---------- */
+.filtres {
+  display: flex;                  /* boutons en ligne */
+  flex-wrap: wrap;                /* à la ligne si besoin */
+  gap: 10px;                      /* espace entre eux */
+  margin-bottom: 28px;            /* espace sous les filtres */
+}
+.filtre {
+  padding: 8px 16px;              /* espace intérieur */
+  border: 1px solid var(--trait); /* bordure */
+  border-radius: 20px;            /* forme de pilule */
+  background: #ffffff;            /* fond blanc */
+  color: var(--texte);            /* texte */
+  cursor: pointer;                /* main au survol */
+  font-size: 0.95rem;             /* taille du texte */
+}
+.filtre.actif {
+  background: var(--turquoise);   /* filtre sélectionné : fond turquoise */
+  border-color: var(--turquoise); /* bordure assortie */
+  color: #ffffff;                 /* texte blanc */
+}
+.grille-medecins {
+  display: grid;                  /* grille */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));  /* autant de colonnes de 240px minimum que possible */
+  gap: 24px;                      /* espace entre les cartes */
+}
+.carte-medecin {
+  background: #ffffff;            /* fond blanc */
+  border-radius: var(--rayon);    /* coins arrondis */
+  box-shadow: var(--ombre);       /* ombre douce */
+  padding: 28px;                  /* espace intérieur */
+  text-align: center;             /* contenu centré */
+}
+.carte-medecin.cache {
+  display: none;                  /* carte masquée par le filtre JavaScript */
+}
+.avatar {
+  display: grid;                  /* pour centrer les initiales */
+  place-items: center;            /* initiales au centre */
+  width: 72px;                    /* cercle de 72px */
+  height: 72px;
+  margin: 0 auto 14px;            /* centré, espace dessous */
+  border-radius: 50%;             /* cercle parfait */
+  background: var(--marine);      /* fond bleu marine */
+  color: #ffffff;                 /* initiales blanches */
+  font-size: 1.4rem;              /* grandes initiales */
+  font-weight: 700;               /* grasses */
+}
+.carte-medecin h3 {
+  margin-bottom: 4px;             /* petit espace sous le nom */
+  font-size: 1.1rem;              /* taille du nom */
+}
+.specialite {
+  color: var(--turquoise);        /* spécialité en turquoise */
+  font-weight: 600;               /* semi-gras */
+  margin: 0;                      /* pas de marge */
+}
+.jours {
+  color: var(--texte-doux);       /* jours en gris bleuté */
+  font-size: 0.9rem;              /* plus petit */
+  margin: 6px 0 0;                /* petit espace au-dessus */
+}
+
+/* ---------- 11. Tableau des tarifs ---------- */
+.tableau {
+  width: 100%;                    /* toute la largeur */
+  border-collapse: collapse;      /* bordures fusionnées */
+  border-radius: var(--rayon);    /* coins arrondis... */
+  overflow: hidden;               /* ...visibles grâce à overflow */
+  box-shadow: var(--ombre);       /* ombre douce */
+}
+.tableau caption {
+  caption-side: bottom;           /* légende sous le tableau */
+  padding-top: 10px;              /* espace au-dessus de la légende */
+  color: var(--texte-doux);       /* gris bleuté */
+  font-size: 0.9rem;              /* petit texte */
+}
+.tableau th, .tableau td {
+  padding: 14px 18px;             /* espace dans les cellules */
+  text-align: left;               /* texte à gauche */
+  border-bottom: 1px solid var(--trait);  /* séparateur entre les lignes */
+}
+.tableau th {
+  background: var(--marine);      /* en-tête bleu marine */
+  color: #ffffff;                 /* texte blanc */
+}
+.tableau td:last-child {
+  font-weight: 700;               /* prix en gras */
+  color: var(--marine);           /* bleu marine */
+}
+
+/* ---------- 12. Contact ---------- */
+.contact-grille {
+  display: grid;                  /* grille */
+  grid-template-columns: 1.3fr 1fr;  /* deux colonnes */
+  gap: 40px;                      /* espace entre elles */
+  align-items: center;            /* centrées verticalement */
+}
+.contact-adresse {
+  font-style: normal;             /* <address> est en italique par défaut : on l'annule */
+  background: rgba(255, 255, 255, 0.08);  /* fond blanc très transparent */
+  border-radius: var(--rayon);    /* coins arrondis */
+  padding: 24px;                  /* espace intérieur */
+}
+.contact-adresse p {
+  margin: 4px 0;                  /* petits espaces entre les lignes */
+}
+.contact-adresse a {
+  color: #ffffff;                 /* liens blancs */
+}
+
+/* ---------- 13. Formulaire de rendez-vous ---------- */
+.rdv-grille {
+  display: grid;                  /* grille */
+  grid-template-columns: 1.6fr 1fr;  /* formulaire large, aide étroite */
+  gap: 32px;                      /* espace entre les colonnes */
+  align-items: start;             /* alignées en haut */
+}
+.carte-formulaire {
+  background: #ffffff;            /* fond blanc */
+  border-radius: var(--rayon);    /* coins arrondis */
+  box-shadow: var(--ombre);       /* ombre douce */
+  padding: 36px;                  /* espace intérieur */
+}
+.aide {
+  color: var(--texte-doux);       /* texte d'aide gris */
+  margin-top: 0;                  /* pas d'espace au-dessus */
+}
+.ligne-2 {
+  display: grid;                  /* deux champs côte à côte */
+  grid-template-columns: 1fr 1fr; /* deux colonnes égales */
+  gap: 16px;                      /* espace entre les champs */
+}
+.champ {
+  display: flex;                  /* étiquette, saisie et erreur... */
+  flex-direction: column;         /* ...l'une sous l'autre */
+  margin-bottom: 14px;            /* espace sous chaque champ */
+}
+label {
+  font-weight: 600;               /* étiquettes en semi-gras */
+  margin-bottom: 6px;             /* espace sous l'étiquette */
+}
+input, select, textarea {
+  font: inherit;                  /* même police que la page */
+  padding: 11px 12px;             /* espace intérieur */
+  border: 1px solid #c8d3dc;      /* bordure grise */
+  border-radius: 8px;             /* coins arrondis */
+  background: #ffffff;            /* fond blanc */
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;                  /* supprime le contour par défaut... */
+  border-color: var(--turquoise); /* ...remplacé par une bordure turquoise */
+  box-shadow: 0 0 0 3px rgba(31, 138, 158, 0.2);  /* et un halo turquoise */
+}
+.invalide {
+  border-color: var(--rouge);     /* champ faux : bordure rouge */
+}
+.erreur {
+  color: var(--rouge);            /* message d'erreur en rouge */
+  font-size: 0.85rem;             /* petit texte */
+  min-height: 1.2em;              /* réserve la place : la page ne saute pas */
+}
+.compteur {
+  color: var(--texte-doux);       /* compteur en gris */
+  font-size: 0.85rem;             /* petit texte */
+  text-align: right;              /* aligné à droite */
+}
+.champ-case {
+  flex-direction: row;            /* case et texte sur la même ligne */
+  align-items: flex-start;        /* alignés en haut */
+  gap: 10px;                      /* espace entre la case et le texte */
+  margin-bottom: 0;               /* pas d'espace dessous */
+}
+.champ-case input {
+  margin-top: 4px;                /* aligne la case avec la première ligne du texte */
+}
+.champ-case label {
+  font-weight: 400;               /* texte normal */
+}
+.alerte {
+  background: #fdecea;            /* fond rose pâle */
+  border-left: 4px solid var(--rouge);  /* trait rouge à gauche */
+  padding: 12px 16px;             /* espace intérieur */
+  border-radius: 6px;             /* coins arrondis */
+  margin-bottom: 18px;            /* espace dessous */
+}
+.confirmation {
+  text-align: center;             /* contenu centré */
+  padding: 20px 0;                /* espace vertical */
+}
+.confirmation h2 {
+  color: var(--turquoise);        /* titre turquoise */
+}
+
+/* ---------- 14. Pied de page ---------- */
+.pied {
+  background: #15283f;            /* bleu marine très foncé */
+  color: #b9cddd;                 /* texte gris clair */
+  padding-top: 48px;              /* espace en haut */
+}
+.pied h3 {
+  color: #ffffff;                 /* titres blancs */
+  font-size: 1rem;                /* petits titres */
+}
+.pied a {
+  color: #b9cddd;                 /* liens gris clair */
+  text-decoration: none;          /* pas de soulignement */
+}
+.pied a:hover {
+  color: #ffffff;                 /* blancs au survol */
+}
+.pied ul {
+  list-style: none;               /* pas de puces */
+  padding: 0;                     /* pas de retrait */
+  margin: 0;                      /* pas de marge */
+}
+.pied .logo {
+  color: #ffffff;                 /* logo blanc */
+  margin-bottom: 8px;             /* espace dessous */
+}
+.pied-grille {
+  display: grid;                  /* grille */
+  grid-template-columns: 2fr 1fr 1fr;  /* trois colonnes */
+  gap: 32px;                      /* espace entre elles */
+  padding-bottom: 32px;           /* espace sous les colonnes */
+}
+.copyright {
+  margin: 0;                      /* pas de marge */
+  padding: 18px 20px;             /* espace intérieur */
+  text-align: center;             /* centré */
+  font-size: 0.85rem;             /* petit texte */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);  /* trait très discret au-dessus */
+}
+
+/* ---------- 15. Responsive : tablettes (900px et moins) ---------- */
+@media (max-width: 900px) {
+  .hero-grille, .contact-grille, .rdv-grille {
+    grid-template-columns: 1fr;   /* une seule colonne : les blocs s'empilent */
+  }
+  .grille-services {
+    grid-template-columns: repeat(2, 1fr);  /* 2 cartes par ligne */
+  }
+  .chiffres-grille {
+    grid-template-columns: repeat(2, 1fr);  /* chiffres sur 2 colonnes */
+  }
+  .pied-grille {
+    grid-template-columns: 1fr 1fr;  /* pied sur 2 colonnes */
+  }
+}
+
+/* ---------- 16. Responsive : téléphones (700px et moins) ---------- */
+@media (max-width: 700px) {
+  .bouton-menu {
+    display: block;               /* le bouton ☰ apparaît */
+  }
+  .menu {
+    display: none;                /* le menu est caché... */
+    position: absolute;           /* ...et placé sous l'en-tête */
+    top: 72px;                    /* juste sous l'en-tête (72px de haut) */
+    left: 0;                      /* de bord à bord */
+    right: 0;
+    flex-direction: column;       /* liens les uns sous les autres */
+    align-items: stretch;         /* liens sur toute la largeur */
+    gap: 0;                       /* pas d'espace entre eux */
+    background: #ffffff;          /* fond blanc */
+    border-bottom: 1px solid var(--trait);  /* trait dessous */
+    padding: 8px 20px 20px;       /* espace intérieur */
+  }
+  .menu.ouvert {
+    display: flex;                /* JavaScript ajoute la classe "ouvert" : le menu s'affiche */
+  }
+  .menu a {
+    padding: 12px 0;              /* liens plus faciles à toucher */
+  }
+  .entete-interieur {
+    position: relative;           /* repère pour le menu en position absolue */
+  }
+  .hero, .section {
+    padding: 48px 0;              /* moins d'espace vertical */
+  }
+  .grille-services, .ligne-2, .pied-grille {
+    grid-template-columns: 1fr;   /* une seule colonne */
+  }
+  .carte-formulaire {
+    padding: 22px;                /* moins d'espace intérieur */
+  }
+  .titre-section {
+    font-size: 1.6rem;            /* titres plus petits */
+  }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinique Horizon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">  <!-- bibliothèque d'icônes Font Awesome (hébergée en ligne) -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script> 
+</head>
+<body>
+<div class="topbar">
+
+    <div class="conteneur topbar-interieur">
+       <p>
+            Urgences 24 h/24 : <a href="tel:+22320220000">20 22 00 00</a>
+       </p>
+       <p>
+        Lundi au Samedi, 8h - 18h
+       </p>
+    </div>
+
+</div>
+<header class=" entete">
+    <div class="conteneur entete-interieur">
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="Logo de la clinique Horizon" class="logo-image">
+            <span><strong>CLINIQUE HORIZON</strong></span>
+        </a>
+        <button class="bouton-menu" id="bouton-menu" aria-label="Ouvrir le menu" aria-expanded="false">  <!-- bouton visible seulement sur téléphone -->
+<i class="fa-solid fa-bars"></i>        </button>
+        <nav class="menu" id="menu">
+            <a href="#services">Services</a>                                    <!-- lien vers la section services (ancre) -->
+            <a href="#medecins">Médecins</a>                                    <!-- lien vers la section médecins -->
+            <a href="#tarifs">Tarifs</a>                                        <!-- lien vers la section tarifs -->
+            <a href="#contact">Contact</a>                                      <!-- lien vers la section contact -->
+            <a href="rendez-vous.html" class="bouton bouton-plein">Prendre rendez-vous</a>
+
+        </nav>
+
+    </div>
+</header>
+<main>
+    <section class="hero"> 
+        <div  class="conteneur hero-grille">
+        <div>                                                               <!-- colonne de gauche -->
+          <p class="surtitre">Clinique pluridisciplinaire · Bamako</p>      <!-- petit texte au-dessus du titre -->
+          <h1>Des soins de qualité, près de chez vous.</h1>                 <!-- titre principal de la page (un seul h1) -->
+          <p class="hero-texte">Consultations, suivi des enfants et des futures mamans, cardiologie : nos médecins vous reçoivent du lundi au samedi, et notre service d'urgence est ouvert jour et nuit.</p>  <!-- présentation -->
+          <div class="hero-boutons">                                        <!-- les deux boutons côte à côte -->
+            <a href="rendez-vous.html" class="bouton bouton-plein">Prendre rendez-vous</a>  <!-- action principale -->
+            <a href="#services" class="bouton bouton-contour">Nos services</a>  <!-- action secondaire -->
+          </div> 
+           <aside class="carte-info">                                          <!-- colonne de droite : informations pratiques -->
+          <h2>Informations pratiques</h2>                                   <!-- titre de la carte -->
+          <ul class="liste-info">                                           <!-- liste sans puces (stylée en CSS) -->
+            <li><strong>Consultations</strong><span>Lun – sam, 8 h – 18 h</span></li>  <!-- une ligne : libellé + valeur -->
+            <li><strong>Urgences</strong><span>24 h/24, 7 j/7</span></li>       <!-- une information : libellé + valeur -->
+            <li><strong>Adresse</strong><span>Avenue de l'Yser, Hamdallaye ACI 2000</span></li>  <!-- une information : libellé + valeur -->
+            <li><strong>Téléphone</strong><span>20 22 00 00</span></li>         <!-- une information : libellé + valeur -->
+          </ul>
+          <a href="rendez-vous.html" class="bouton bouton-plein bouton-large">Réserver en ligne</a>  <!-- bouton qui prend toute la largeur -->
+        </aside>
+        </div>
+    </section>
+    <section class="section section-claire" id="medecins">                  <!-- section sur fond légèrement coloré -->
+      <div class="conteneur">                                                   <!-- conteneur centré -->
+        <p class="surtitre">Notre équipe</p>
+        <h2 class="titre-section">Nos médecins</h2>                             <!-- titre -->
+        <div class="filtres" id="filtres">                                  <!-- les boutons de filtre -->
+          <button class="filtre actif" data-specialite="tous">Tous</button> <!-- data-specialite : information lue par JavaScript -->
+          <button class="filtre" data-specialite="generale">Médecine générale</button>  <!-- bouton de filtre -->
+          <button class="filtre" data-specialite="pediatrie">Pédiatrie</button>  <!-- bouton de filtre -->
+          <button class="filtre" data-specialite="gynecologie">Gynécologie</button>  <!-- bouton de filtre -->
+          <button class="filtre" data-specialite="cardiologie">Cardiologie</button>  <!-- bouton de filtre -->
+        </div>
+        <div class="grille-medecins">                                       <!-- grille des cartes de médecins -->
+          <article class="carte-medecin" data-specialite="generale">        <!-- la spécialité sert au filtre -->
+            <span class="avatar">AT</span>                                  <!-- initiales à la place d'une photo -->
+            <h3>Dr Aminata Traoré</h3>                                      <!-- nom du médecin -->
+            <p class="specialite">Médecine générale</p>                     <!-- spécialité -->
+            <p class="jours">Lundi, mercredi, vendredi</p>                  <!-- jours de consultation -->
+          </article>
+          <article class="carte-medecin" data-specialite="generale">            <!-- carte de médecin suivante (même structure) -->
+            <span class="avatar">MC</span>                                      <!-- initiales du médecin -->
+            <h3>Dr Moussa Coulibaly</h3>                                        <!-- titre de la carte -->
+            <p class="specialite">Médecine générale</p>                         <!-- spécialité -->
+            <p class="jours">Mardi, jeudi, samedi</p>                           <!-- jours de consultation -->
+          </article>
+          <article class="carte-medecin" data-specialite="pediatrie">           <!-- carte de médecin suivante (même structure) -->
+            <span class="avatar">FD</span>                                      <!-- initiales du médecin -->
+            <h3>Dr Fatoumata Diarra</h3>                                        <!-- titre de la carte -->
+            <p class="specialite">Pédiatrie</p>                                 <!-- spécialité -->
+            <p class="jours">Du lundi au vendredi</p>                           <!-- jours de consultation -->
+          </article>
+          <article class="carte-medecin" data-specialite="pediatrie">           <!-- carte de médecin suivante (même structure) -->
+            <span class="avatar">OT</span>                                      <!-- initiales du médecin -->
+            <h3>Dr Oumar Touré</h3>                                             <!-- titre de la carte -->
+            <p class="specialite">Pédiatrie</p>                                 <!-- spécialité -->
+            <p class="jours">Mercredi et samedi</p>                             <!-- jours de consultation -->
+          </article>
+          <article class="carte-medecin" data-specialite="gynecologie">         <!-- carte de médecin suivante (même structure) -->
+            <span class="avatar">MS</span>                                      <!-- initiales du médecin -->
+            <h3>Dr Mariam Sangaré</h3>                                          <!-- titre de la carte -->
+            <p class="specialite">Gynécologie</p>                               <!-- spécialité -->
+            <p class="jours">Lundi, mardi, jeudi</p>                            <!-- jours de consultation -->
+          </article>
+          <article class="carte-medecin" data-specialite="cardiologie">         <!-- carte de médecin suivante (même structure) -->
+            <span class="avatar">IK</span>                                      <!-- initiales du médecin -->
+            <h3>Dr Ibrahim Keïta</h3>                                           <!-- titre de la carte -->
+            <p class="specialite">Cardiologie</p>                               <!-- spécialité -->
+            <p class="jours">Mardi et vendredi</p>                              <!-- jours de consultation -->
+          </article>
+        </div>
+      </div>
+    </section>
+</main>
+
+<footer class="pied">
+
+</footer>
+</body>
+</html>

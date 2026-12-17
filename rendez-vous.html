@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">                                                    <!-- encodage des caractères -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">     <!-- responsive -->
+  <title>Prendre rendez-vous - Clinique Horizon</title>                     <!-- titre de l'onglet -->
+  <link rel="stylesheet" href="css/style.css">                              <!-- même feuille de style que l'accueil -->
+  <script src="js/script.js" defer></script>                                <!-- un seul fichier JavaScript pour tout le site ; defer = attend que la page soit lue -->
+</head>
+<body>
+
+  <div class="topbar">                                                      <!-- même bandeau que l'accueil -->
+    <div class="conteneur topbar-interieur">                                    <!-- conteneur centré -->
+      <p>Urgences 24 h/24 : <a href="tel:+22320220000">20 22 00 00</a></p>      <!-- paragraphe de texte -->
+      <p>Lundi – samedi, 8 h – 18 h</p>  <!-- paragraphe de texte -->
+    </div>
+  </div>
+
+  <header class="entete">                                                   <!-- même en-tête que l'accueil -->
+    <div class="conteneur entete-interieur">                                    <!-- conteneur centré -->
+      <a href="index.html" class="logo"><span class="logo-marque">+</span><span>Clinique <strong>Horizon</strong></span></a>  <!-- lien -->
+      <button class="bouton-menu" id="bouton-menu" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <nav class="menu" id="menu">                                              <!-- menu -->
+        <a href="index.html#services">Services</a>                          <!-- index.html#services : autre page + section -->
+        <a href="index.html#medecins">Médecins</a>                              <!-- lien -->
+        <a href="index.html#tarifs">Tarifs</a>                                  <!-- lien -->
+        <a href="index.html#contact">Contact</a>                                <!-- lien -->
+        <a href="rendez-vous.html" class="bouton bouton-plein" aria-current="page">Prendre rendez-vous</a>  <!-- aria-current : page en cours -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section-claire">                                         <!-- contenu principal de la page -->
+    <div class="conteneur rdv-grille">                                      <!-- deux colonnes : formulaire + aide -->
+
+      <section class="carte-formulaire">                                    <!-- la carte blanche du formulaire -->
+        <p class="surtitre">Rendez-vous en ligne</p>
+        <h1>Prendre rendez-vous</h1>                                        <!-- titre principal de cette page -->
+        <p class="aide">Les champs marqués d'un * sont obligatoires. Nous vous rappelons pour confirmer.</p>
+
+        <div id="erreurs" class="alerte" hidden></div>                     <!-- ici JavaScript écrira la liste des erreurs ; hidden = caché au départ -->
+
+        <form id="formulaire-rdv" novalidate>                               <!-- novalidate : c'est notre JavaScript qui vérifie -->
+          <div class="ligne-2">                                             <!-- deux champs côte à côte -->
+            <div class="champ">                                             <!-- un champ = étiquette + saisie + message d'erreur -->
+              <label for="nom">Nom *</label>                                <!-- for = id du champ : cliquer sur l'étiquette active le champ -->
+              <input type="text" id="nom" name="nom" autocomplete="family-name">  <!-- autocomplete : le navigateur peut proposer la valeur -->
+            </div>
+            <div class="champ">                                                 <!-- un champ : étiquette + saisie + erreur -->
+              <label for="prenom">Prénom *</label>                              <!-- étiquette du champ -->
+              <input type="text" id="prenom" name="prenom" autocomplete="given-name">  <!-- zone de saisie -->
+            </div>
+          </div>
+
+          <div class="ligne-2">                                                 <!-- deux champs côte à côte -->
+            <div class="champ">                                                 <!-- un champ : étiquette + saisie + erreur -->
+              <label for="telephone">Téléphone *</label>                        <!-- étiquette du champ -->
+              <input type="tel" id="telephone" name="telephone" placeholder="70112233" autocomplete="tel">  <!-- placeholder : exemple grisé (8 chiffres collés) -->
+            </div>
+            <div class="champ">                                                 <!-- un champ : étiquette + saisie + erreur -->
+              <label for="email">E-mail (facultatif)</label>                    <!-- étiquette du champ -->
+              <input type="email" id="email" name="email" autocomplete="email">  <!-- zone de saisie -->
+            </div>
+          </div>
+
+          <div class="champ">                                                   <!-- un champ : étiquette + saisie + erreur -->
+            <label for="specialite">Spécialité *</label>                        <!-- étiquette du champ -->
+            <select id="specialite" name="specialite">                      <!-- liste déroulante -->
+              <option value="">Choisissez une spécialité</option>           <!-- valeur vide = rien de choisi -->
+              <option value="Médecine générale">Médecine générale – 5 000 FCFA</option>  <!-- un choix de la liste -->
+              <option value="Pédiatrie">Pédiatrie – 7 500 FCFA</option>         <!-- un choix de la liste -->
+              <option value="Gynécologie">Gynécologie – 10 000 FCFA</option>    <!-- un choix de la liste -->
+              <option value="Cardiologie">Cardiologie – 15 000 FCFA</option>    <!-- un choix de la liste -->
+            </select>
+          </div>
+
+          <div class="ligne-2">                                                 <!-- deux champs côte à côte -->
+            <div class="champ">                                                 <!-- un champ : étiquette + saisie + erreur -->
+              <label for="date">Date *</label>                                  <!-- étiquette du champ -->
+              <input type="date" id="date" name="date">                     <!-- calendrier ; JavaScript interdit les dates passées -->
+            </div>
+            <div class="champ">                                                 <!-- un champ : étiquette + saisie + erreur -->
+              <label for="heure">Heure *</label>                                <!-- étiquette du champ -->
+              <select id="heure" name="heure">                              <!-- créneaux d'une demi-heure -->
+                <option value="">Choisissez un créneau</option>                 <!-- un choix de la liste -->
+                <option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option>  <!-- sans value, la valeur est le texte -->
+                <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>  <!-- un choix de la liste -->
+                <option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option>  <!-- un choix de la liste -->
+                <option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option>  <!-- un choix de la liste -->
+              </select>
+            </div>
+          </div>
+
+          <div class="champ">                                                   <!-- un champ : étiquette + saisie + erreur -->
+            <label for="motif">Motif de la consultation</label>                 <!-- étiquette du champ -->
+            <textarea id="motif" name="motif" rows="3" placeholder="Ex. fièvre depuis deux jours"></textarea>  <!-- zone de texte sur plusieurs lignes -->
+          </div>
+
+          <div class="champ champ-case">                                    <!-- case à cocher + texte sur une ligne -->
+            <input type="checkbox" id="accord" name="accord">                   <!-- zone de saisie -->
+            <label for="accord">J'accepte d'être rappelé(e) par la clinique pour confirmer ce rendez-vous. *</label>  <!-- étiquette du champ -->
+          </div>
+
+          <button type="submit" class="bouton bouton-plein bouton-large">Envoyer ma demande</button>  <!-- envoie le formulaire -->
+        </form>
+
+        <div id="confirmation" class="confirmation" hidden>                <!-- message de réussite, caché au départ -->
+          <h2>Demande envoyée</h2>                                              <!-- titre -->
+          <p id="texte-confirmation"></p>                                   <!-- JavaScript écrira ici le récapitulatif -->
+          <a href="index.html" class="bouton bouton-contour">Retour à l'accueil</a>  <!-- lien -->
+        </div>
+      </section>
+
+      <aside class="carte-info">                                            <!-- colonne d'aide à droite -->
+        <h2>Bon à savoir</h2>                                                   <!-- titre -->
+        <ul class="liste-info">                                                 <!-- liste -->
+          <li><strong>Pièces à apporter</strong><span>Pièce d'identité, carnet de santé, anciennes ordonnances.</span></li>  <!-- une information : libellé + valeur -->
+          <li><strong>Arrivée</strong><span>Présentez-vous 15 minutes avant l'heure du rendez-vous.</span></li>  <!-- une information : libellé + valeur -->
+          <li><strong>Annulation</strong><span>Prévenez-nous au 20 22 00 00 au moins la veille.</span></li>  <!-- une information : libellé + valeur -->
+          <li><strong>Urgence</strong><span>N'attendez pas un rendez-vous : venez directement, 24 h/24.</span></li>  <!-- une information : libellé + valeur -->
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="pied">                                                         <!-- pied de page -->
+    <p class="copyright">© 2026 Clinique Horizon · Site réalisé en TP de développement web</p>
+  </footer>
+
+</body>
+</html>
